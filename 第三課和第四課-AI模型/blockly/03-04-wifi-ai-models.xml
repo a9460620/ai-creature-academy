@@ -1,0 +1,382 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+  <variables>
+    <variable type="String" id="ai-object-id">ai_object_id</variable>
+    <variable type="String" id="ai-object-type">ai_object_type</variable>
+    <variable type="String" id="ai-object-location-x">ai_object_location_x</variable>
+    <variable type="String" id="ai-object-location-y">ai_object_location_y</variable>
+    <variable type="String" id="ai-object-width">ai_object_width</variable>
+    <variable type="String" id="ai-object-height">ai_object_height</variable>
+    <variable type="String" id="ai-object-confidence">ai_object_confidence</variable>
+    <variable type="String" id="aiData">aiData</variable>
+    <variable type="String" id="]HaP42{FS^q/)2*^;fu,">canvas_width</variable>
+    <variable type="String" id="dd%Nm*2m5C%l9HznaYd6">canvas_height</variable>
+    <variable type="String" id="ZSil0+R%.f(p^9b$cdVW">ai_inferenceTime</variable>
+    <variable type="String" id="ai-qty">ai_qty</variable>
+    <variable id="confidence-threshold">信心度門檻</variable>
+    <variable id="confidence-tenths">confidence_tenths</variable>
+  </variables>
+  <block type="v7rc_setup" id="lesson34-12" x="32" y="32">
+    <comment pinned="false" h="80" w="280">信心度門檻用百分比，預設 70，可改成 0～100。模型由學生在「啟用視覺 AI」下拉選單選擇。</comment>
+    <statement name="statement">
+      <block type="variables_set" id="threshold-setting">
+        <field name="VAR" id="confidence-threshold">信心度門檻</field>
+        <value name="VALUE">
+          <block type="math_number" id="threshold-default">
+            <field name="NUM">70</field>
+          </block>
+        </value>
+        <next>
+          <block type="v7rc_control_channels_thread" id="lesson34-15">
+            <field name="BOOL">FALSE</field>
+            <next>
+              <block type="v7rc_ai_object_detection_disable" id="lesson34-18">
+                <next>
+                  <block type="v7rc_show_canvas_layer" id="lesson34-20">
+                    <value name="LAYERID">
+                      <shadow type="math_number" id="lesson34-22">
+                        <field name="NUM">0</field>
+                      </shadow>
+                    </value>
+                    <next>
+                      <block type="v7rc_clear_canvas_layer" id="lesson34-25">
+                        <value name="LAYERID">
+                          <shadow type="math_number" id="lesson34-27">
+                            <field name="NUM">0</field>
+                          </shadow>
+                        </value>
+                        <next>
+                          <block type="v7rc_camera_enable" id="lesson34-30">
+                            <next>
+                              <block type="v7rc_delay" id="lesson34-32">
+                                <value name="DELAYTIME">
+                                  <shadow type="math_number" id="lesson34-34">
+                                    <field name="NUM">1500</field>
+                                  </shadow>
+                                </value>
+                                <next>
+                                  <block type="v7rc_ai_object_detection_enable" id="lesson34-37">
+                                    <field name="MODEL">{"modelName":"detect.tflite","labelFile":"labelmap.txt","downloadPath":"Assets_1"}</field>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+        <comment pinned="true" h="60" w="300">學生改這格：70 代表 70%。範圍 0～100，改完重新執行。</comment>
+      </block>
+    </statement>
+  </block>
+  <block type="v7rc_receive_ai_parse_each_item" id="lesson34-39" x="750" y="32">
+    <comment pinned="false" h="70" w="300">只顯示「人」或 person，且信心度百分比大於或等於門檻。每幀先清舊框，再過濾物件。</comment>
+    <statement name="statement">
+      <block type="controls_if" id="lesson34-41">
+        <value name="IF0">
+          <block type="logic_compare" id="lesson34-43">
+            <field name="OP">EQ</field>
+            <value name="A">
+              <block type="variables_get" id="lesson34-46">
+                <field name="VAR" id="ai-object-id" variabletype="String">ai_object_id</field>
+              </block>
+            </value>
+            <value name="B">
+              <shadow type="math_number" id="lesson34-49">
+                <field name="NUM">0</field>
+              </shadow>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="v7rc_clear_canvas_layer" id="lesson34-52">
+            <value name="LAYERID">
+              <shadow type="math_number" id="lesson34-54">
+                <field name="NUM">0</field>
+              </shadow>
+            </value>
+          </block>
+        </statement>
+        <next>
+          <block type="controls_if" id="person-filter">
+            <value name="IF0">
+              <block type="logic_operation" id="person-and-confidence">
+                <field name="OP">AND</field>
+                <value name="A">
+                  <block type="logic_operation" id="person-filter-or">
+                    <field name="OP">OR</field>
+                    <value name="A">
+                      <block type="logic_compare" id="person-filter-A">
+                        <field name="OP">EQ</field>
+                        <value name="A">
+                          <block type="variables_get" id="person-type-A">
+                            <field name="VAR" id="ai-object-type" variabletype="String">ai_object_type</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="text" id="person-label-A">
+                            <field name="TEXT">人</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="logic_compare" id="person-filter-B">
+                        <field name="OP">EQ</field>
+                        <value name="A">
+                          <block type="variables_get" id="person-type-B">
+                            <field name="VAR" id="ai-object-type" variabletype="String">ai_object_type</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="text" id="person-label-B">
+                            <field name="TEXT">person</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="logic_compare" id="confidence-compare">
+                    <field name="OP">GTE</field>
+                    <value name="A">
+                      <block type="math_arithmetic" id="confidence-percent">
+                        <field name="OP">MULTIPLY</field>
+                        <value name="A">
+                          <block type="variables_get" id="confidence-raw">
+                            <field name="VAR" id="ai-object-confidence" variabletype="String">ai_object_confidence</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <shadow type="math_number" id="confidence-hundred">
+                            <field name="NUM">100</field>
+                            <comment pinned="false" h="60" w="280">這個 100 用來把 0～1 信心度換成百分比，不是門檻。</comment>
+                          </shadow>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="variables_get" id="confidence-limit">
+                        <field name="VAR" id="confidence-threshold">信心度門檻</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="v7rc_paint_square" id="lesson34-57">
+                <value name="LAYERID">
+                  <shadow type="math_number" id="lesson34-59">
+                    <field name="NUM">0</field>
+                  </shadow>
+                </value>
+                <value name="POINTX">
+                  <block type="variables_get" id="lesson34-62">
+                    <field name="VAR" id="ai-object-location-x" variabletype="String">ai_object_location_x</field>
+                  </block>
+                </value>
+                <value name="POINTY">
+                  <block type="variables_get" id="lesson34-65">
+                    <field name="VAR" id="ai-object-location-y" variabletype="String">ai_object_location_y</field>
+                  </block>
+                </value>
+                <value name="WIDTH">
+                  <block type="variables_get" id="lesson34-68">
+                    <field name="VAR" id="ai-object-width" variabletype="String">ai_object_width</field>
+                  </block>
+                </value>
+                <value name="HEIGHT">
+                  <block type="variables_get" id="lesson34-71">
+                    <field name="VAR" id="ai-object-height" variabletype="String">ai_object_height</field>
+                  </block>
+                </value>
+                <value name="BORDERWIDTH">
+                  <shadow type="math_number" id="lesson34-74">
+                    <field name="NUM">3</field>
+                  </shadow>
+                </value>
+                <value name="BORDERCOLOR">
+                  <shadow type="text" id="lesson34-77">
+                    <field name="TEXT">#33FF66</field>
+                  </shadow>
+                </value>
+                <value name="FILLCOLOR">
+                  <shadow type="text" id="lesson34-80">
+                    <field name="TEXT">#000000</field>
+                  </shadow>
+                </value>
+                <value name="FILLOPACITY">
+                  <shadow type="math_number" id="lesson34-83">
+                    <field name="NUM">0</field>
+                  </shadow>
+                </value>
+                <value name="BORDEROPACITY">
+                  <shadow type="math_number" id="lesson34-86">
+                    <field name="NUM">1</field>
+                  </shadow>
+                </value>
+                <next>
+                  <block type="variables_set" id="lesson34-89">
+                    <field name="VAR" id="confidence-tenths">confidence_tenths</field>
+                    <value name="VALUE">
+                      <block type="v7rc_math_function" id="lesson34-92">
+                        <field name="TYPE">round</field>
+                        <value name="x">
+                          <block type="math_arithmetic" id="lesson34-95">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A">
+                              <block type="variables_get" id="lesson34-98">
+                                <field name="VAR" id="ai-object-confidence" variabletype="String">ai_object_confidence</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <shadow type="math_number" id="lesson34-101">
+                                <field name="NUM">1000</field>
+                              </shadow>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="v7rc_paint_text" id="lesson34-104">
+                        <value name="LAYERID">
+                          <shadow type="math_number" id="lesson34-106">
+                            <field name="NUM">0</field>
+                          </shadow>
+                        </value>
+                        <value name="POINTX">
+                          <block type="variables_get" id="lesson34-109">
+                            <field name="VAR" id="ai-object-location-x" variabletype="String">ai_object_location_x</field>
+                          </block>
+                        </value>
+                        <value name="POINTY">
+                          <block type="variables_get" id="lesson34-112">
+                            <field name="VAR" id="ai-object-location-y" variabletype="String">ai_object_location_y</field>
+                          </block>
+                        </value>
+                        <value name="FONTSIZE">
+                          <shadow type="math_number" id="lesson34-115">
+                            <field name="NUM">18</field>
+                          </shadow>
+                        </value>
+                        <value name="FILLCOLOR">
+                          <shadow type="text" id="lesson34-118">
+                            <field name="TEXT">#FFFFFF</field>
+                          </shadow>
+                        </value>
+                        <value name="FILLOPACITY">
+                          <shadow type="math_number" id="lesson34-121">
+                            <field name="NUM">1</field>
+                          </shadow>
+                        </value>
+                        <value name="TEXTVALUE">
+                          <block type="text_join" id="lesson34-124">
+                            <mutation items="6" />
+                            <value name="ADD0">
+                              <block type="variables_get" id="lesson34-127">
+                                <field name="VAR" id="ai-object-type" variabletype="String">ai_object_type</field>
+                              </block>
+                            </value>
+                            <value name="ADD1">
+                              <shadow type="text" id="lesson34-130">
+                                <field name="TEXT"> | </field>
+                              </shadow>
+                            </value>
+                            <value name="ADD2">
+                              <block type="v7rc_math_function" id="lesson34-133">
+                                <field name="TYPE">floor</field>
+                                <value name="x">
+                                  <block type="math_arithmetic" id="lesson34-136">
+                                    <field name="OP">DIVIDE</field>
+                                    <value name="A">
+                                      <block type="variables_get" id="lesson34-139">
+                                        <field name="VAR" id="confidence-tenths">confidence_tenths</field>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <shadow type="math_number" id="lesson34-142">
+                                        <field name="NUM">10</field>
+                                      </shadow>
+                                    </value>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="ADD3">
+                              <shadow type="text" id="lesson34-145">
+                                <field name="TEXT">.</field>
+                              </shadow>
+                            </value>
+                            <value name="ADD4">
+                              <block type="math_modulo" id="lesson34-148">
+                                <value name="DIVIDEND">
+                                  <block type="variables_get" id="lesson34-150">
+                                    <field name="VAR" id="confidence-tenths">confidence_tenths</field>
+                                  </block>
+                                </value>
+                                <value name="DIVISOR">
+                                  <shadow type="math_number" id="lesson34-153">
+                                    <field name="NUM">10</field>
+                                  </shadow>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="ADD5">
+                              <shadow type="text" id="lesson34-156">
+                                <field name="TEXT">%</field>
+                              </shadow>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="v7rc_receive_ai_data" id="lesson34-159" x="1650" y="32">
+    <field name="1" id="aiData" variabletype="String">aiData</field>
+    <comment pinned="false" h="70" w="300">收到零物件的畫面結果時清除舊框。這區不用改。</comment>
+    <statement name="statement">
+      <block type="controls_if" id="lesson34-162">
+        <value name="IF0">
+          <block type="logic_compare" id="lesson34-164">
+            <field name="OP">EQ</field>
+            <value name="A">
+              <block type="variables_get" id="lesson34-167">
+                <field name="VAR" id="ai-qty" variabletype="String">ai_qty</field>
+              </block>
+            </value>
+            <value name="B">
+              <shadow type="math_number" id="lesson34-170">
+                <field name="NUM">0</field>
+              </shadow>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="v7rc_clear_canvas_layer" id="lesson34-173">
+            <value name="LAYERID">
+              <shadow type="math_number" id="lesson34-175">
+                <field name="NUM">0</field>
+              </shadow>
+            </value>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>

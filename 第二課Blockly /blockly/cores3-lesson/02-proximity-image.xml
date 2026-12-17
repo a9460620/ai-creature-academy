@@ -1,0 +1,807 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+  <variables>
+    <variable id="靠近門檻" type="">靠近門檻</variable>
+    <variable id="靠近圖片" type="">靠近圖片</variable>
+    <variable id="離開圖片" type="">離開圖片</variable>
+    <variable id="指令頻道" type="">指令頻道</variable>
+    <variable id="訂閱頻道" type="">訂閱頻道</variable>
+    <variable id="MQTT連線已處理" type="">MQTT連線已處理</variable>
+    <variable id="接近值" type="">接近值</variable>
+    <variable id="目標圖片" type="">目標圖片</variable>
+    <variable id="目前圖片" type="">目前圖片</variable>
+    <variable id="數值有效" type="">數值有效</variable>
+    <variable id="位置" type="">位置</variable>
+    <variable id="數字" type="">數字</variable>
+    <variable id="mqtt_topic" type="String">mqtt_topic</variable>
+    <variable id="mqtt_message" type="String">mqtt_message</variable>
+    <variable id="mqtt_status" type="Number">mqtt_status</variable>
+    <variable id="mqtt_error_code" type="String">mqtt_error_code</variable>
+    <variable id="mqtt_error_message" type="String">mqtt_error_message</variable>
+  </variables>
+  <block type="v7rc_setup" id="lesson02-122" x="32" y="32">
+    <statement name="statement">
+      <block type="v7rc_controlMode" id="lesson02-99">
+        <value name="VALUE">
+          <block type="math_number" id="lesson02-98">
+            <field name="NUM">0</field>
+          </block>
+        </value>
+        <next>
+          <block type="v7rc_control_channels_thread" id="lesson02-100">
+            <field name="BOOL">FALSE</field>
+            <next>
+              <block type="variables_set" id="lesson02-102">
+                <field name="VAR" id="靠近門檻">靠近門檻</field>
+                <value name="VALUE">
+                  <block type="math_number" id="lesson02-101">
+                    <field name="NUM">30</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="lesson02-104">
+                    <field name="VAR" id="靠近圖片">靠近圖片</field>
+                    <value name="VALUE">
+                      <block type="text" id="lesson02-103">
+                        <field name="TEXT">/Pet2/Image/qaq.png</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="variables_set" id="lesson02-106">
+                        <field name="VAR" id="離開圖片">離開圖片</field>
+                        <value name="VALUE">
+                          <block type="text" id="lesson02-105">
+                            <field name="TEXT">/Pet2/Image/idle.png</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="lesson02-108">
+                            <field name="VAR" id="指令頻道">指令頻道</field>
+                            <value name="VALUE">
+                              <block type="text" id="lesson02-107">
+                                <field name="TEXT">v7rc/cores3-sensors/to-esp32</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="variables_set" id="lesson02-110">
+                                <field name="VAR" id="訂閱頻道">訂閱頻道</field>
+                                <value name="VALUE">
+                                  <block type="text" id="lesson02-109">
+                                    <field name="TEXT">v7rc/cores3-sensors/to-app</field>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="variables_set" id="lesson02-112">
+                                    <field name="VAR" id="MQTT連線已處理">MQTT連線已處理</field>
+                                    <value name="VALUE">
+                                      <block type="logic_boolean" id="lesson02-111">
+                                        <field name="BOOL">FALSE</field>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="variables_set" id="lesson02-114">
+                                        <field name="VAR" id="目前圖片">目前圖片</field>
+                                        <value name="VALUE">
+                                          <block type="text" id="lesson02-113">
+                                            <field name="TEXT" />
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="v7rc_set_notice" id="lesson02-116">
+                                            <value name="NOTICETEXT">
+                                              <block type="text" id="lesson02-115">
+                                                <field name="TEXT">MQTT 連線中</field>
+                                              </block>
+                                            </value>
+                                            <next>
+                                              <block type="v7rc_set_MQTT_server" id="lesson02-121">
+                                                <field name="TYPE">MQTT</field>
+                                                <value name="serverIP">
+                                                  <block type="text" id="lesson02-117">
+                                                    <field name="TEXT">broker.emqx.io</field>
+                                                  </block>
+                                                </value>
+                                                <value name="port">
+                                                  <block type="text" id="lesson02-118">
+                                                    <field name="TEXT">1883</field>
+                                                  </block>
+                                                </value>
+                                                <value name="userName">
+                                                  <block type="text" id="lesson02-119">
+                                                    <field name="TEXT" />
+                                                  </block>
+                                                </value>
+                                                <value name="password">
+                                                  <block type="text" id="lesson02-120">
+                                                    <field name="TEXT" />
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <comment pinned="false" h="80" w="320">只改靠近門檻、靠近圖片、離開圖片。圖片路徑必須和 SD 卡一致。</comment>
+  </block>
+  <block type="procedures_defnoreturn" id="lesson02-149" x="720" y="32">
+    <field name="NAME">依接近值換圖片</field>
+    <statement name="STACK">
+      <block type="controls_if" id="lesson02-130">
+        <mutation else="1" />
+        <value name="IF0">
+          <block type="logic_compare" id="lesson02-125">
+            <field name="OP">GTE</field>
+            <value name="A">
+              <block type="variables_get" id="lesson02-123">
+                <field name="VAR" id="接近值">接近值</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="variables_get" id="lesson02-124">
+                <field name="VAR" id="靠近門檻">靠近門檻</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="variables_set" id="lesson02-127">
+            <field name="VAR" id="目標圖片">目標圖片</field>
+            <value name="VALUE">
+              <block type="variables_get" id="lesson02-126">
+                <field name="VAR" id="靠近圖片">靠近圖片</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="variables_set" id="lesson02-129">
+            <field name="VAR" id="目標圖片">目標圖片</field>
+            <value name="VALUE">
+              <block type="variables_get" id="lesson02-128">
+                <field name="VAR" id="離開圖片">離開圖片</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <next>
+          <block type="controls_if" id="lesson02-142">
+            <value name="IF0">
+              <block type="logic_compare" id="lesson02-133">
+                <field name="OP">NEQ</field>
+                <value name="A">
+                  <block type="variables_get" id="lesson02-131">
+                    <field name="VAR" id="目標圖片">目標圖片</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="variables_get" id="lesson02-132">
+                    <field name="VAR" id="目前圖片">目前圖片</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="v7rc_mqtt_publish_message" id="lesson02-139">
+                <value name="topic">
+                  <block type="variables_get" id="lesson02-138">
+                    <field name="VAR" id="指令頻道">指令頻道</field>
+                  </block>
+                </value>
+                <value name="message">
+                  <block type="text_join" id="lesson02-137">
+                    <mutation items="3" />
+                    <value name="ADD0">
+                      <block type="text" id="lesson02-134">
+                        <field name="TEXT">CMD:IMAGE,"</field>
+                      </block>
+                    </value>
+                    <value name="ADD1">
+                      <block type="variables_get" id="lesson02-135">
+                        <field name="VAR" id="目標圖片">目標圖片</field>
+                      </block>
+                    </value>
+                    <value name="ADD2">
+                      <block type="text" id="lesson02-136">
+                        <field name="TEXT">"#</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="lesson02-141">
+                    <field name="VAR" id="目前圖片">目前圖片</field>
+                    <value name="VALUE">
+                      <block type="variables_get" id="lesson02-140">
+                        <field name="VAR" id="目標圖片">目標圖片</field>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </statement>
+            <next>
+              <block type="v7rc_set_notice" id="lesson02-148">
+                <value name="NOTICETEXT">
+                  <block type="text_join" id="lesson02-147">
+                    <mutation items="4" />
+                    <value name="ADD0">
+                      <block type="text" id="lesson02-143">
+                        <field name="TEXT">接近值：</field>
+                      </block>
+                    </value>
+                    <value name="ADD1">
+                      <block type="variables_get" id="lesson02-144">
+                        <field name="VAR" id="接近值">接近值</field>
+                      </block>
+                    </value>
+                    <value name="ADD2">
+                      <block type="text" id="lesson02-145">
+                        <field name="TEXT">｜門檻：</field>
+                      </block>
+                    </value>
+                    <value name="ADD3">
+                      <block type="variables_get" id="lesson02-146">
+                        <field name="VAR" id="靠近門檻">靠近門檻</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <comment pinned="false" h="80" w="320">這裡是 IF／ELSE。大於或等於門檻用靠近圖片，否則用離開圖片。同一張不重送。</comment>
+  </block>
+  <block type="mqtt_status_notify" id="lesson02-150" x="32" y="1020" collapsed="true">
+    <statement name="DO">
+      <block type="controls_if" id="lesson02-151">
+        <mutation elseif="2" />
+        <value name="IF0">
+          <block type="logic_operation" id="lesson02-152">
+            <field name="OP">AND</field>
+            <value name="A">
+              <block type="logic_compare" id="lesson02-153">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="variables_get" id="lesson02-154">
+                    <field name="VAR" id="mqtt_status" variabletype="Number">mqtt_status</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="lesson02-155">
+                    <field name="NUM">0</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="B">
+              <block type="logic_operation" id="lesson02-156">
+                <field name="OP">OR</field>
+                <value name="A">
+                  <block type="logic_compare" id="lesson02-157">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="lesson02-158">
+                        <field name="VAR" id="mqtt_error_code" variabletype="String">mqtt_error_code</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="lesson02-159">
+                        <field name="TEXT">0004</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="logic_compare" id="lesson02-160">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="lesson02-161">
+                        <field name="VAR" id="mqtt_error_code" variabletype="String">mqtt_error_code</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="lesson02-162">
+                        <field name="TEXT">0000</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <value name="IF1">
+          <block type="logic_compare" id="lesson02-163">
+            <field name="OP">EQ</field>
+            <value name="A">
+              <block type="variables_get" id="lesson02-164">
+                <field name="VAR" id="mqtt_error_code" variabletype="String">mqtt_error_code</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="text" id="lesson02-165">
+                <field name="TEXT">0006</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <value name="IF2">
+          <block type="logic_compare" id="lesson02-166">
+            <field name="OP">NEQ</field>
+            <value name="A">
+              <block type="variables_get" id="lesson02-167">
+                <field name="VAR" id="mqtt_status" variabletype="Number">mqtt_status</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="math_number" id="lesson02-168">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="controls_if" id="lesson02-169">
+            <value name="IF0">
+              <block type="logic_compare" id="lesson02-170">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="variables_get" id="lesson02-171">
+                    <field name="VAR" id="MQTT連線已處理">MQTT連線已處理</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="logic_boolean" id="lesson02-172">
+                    <field name="BOOL">FALSE</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="variables_set" id="lesson02-192">
+                <field name="VAR" id="MQTT連線已處理">MQTT連線已處理</field>
+                <value name="VALUE">
+                  <block type="logic_boolean" id="lesson02-191">
+                    <field name="BOOL">TRUE</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="lesson02-194">
+                    <field name="VAR" id="目前圖片">目前圖片</field>
+                    <value name="VALUE">
+                      <block type="text" id="lesson02-193">
+                        <field name="TEXT" />
+                      </block>
+                    </value>
+                    <next>
+                      <block type="v7rc_mqtt_subscribe_topic" id="lesson02-196">
+                        <value name="TOPIC">
+                          <block type="variables_get" id="lesson02-195">
+                            <field name="VAR" id="訂閱頻道">訂閱頻道</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="v7rc_mqtt_publish_message" id="lesson02-199">
+                            <value name="topic">
+                              <block type="variables_get" id="lesson02-198">
+                                <field name="VAR" id="指令頻道">指令頻道</field>
+                              </block>
+                            </value>
+                            <value name="message">
+                              <block type="text" id="lesson02-197">
+                                <field name="TEXT">CMD:STOP,ALL#</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="v7rc_mqtt_publish_message" id="lesson02-202">
+                                <value name="topic">
+                                  <block type="variables_get" id="lesson02-201">
+                                    <field name="VAR" id="指令頻道">指令頻道</field>
+                                  </block>
+                                </value>
+                                <value name="message">
+                                  <block type="text" id="lesson02-200">
+                                    <field name="TEXT">CMD:START,PROX#</field>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="v7rc_set_notice" id="lesson02-204">
+                                    <value name="NOTICETEXT">
+                                      <block type="text" id="lesson02-203">
+                                        <field name="TEXT">已啟動接近感測；把手靠近</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+          </block>
+        </statement>
+        <statement name="DO1">
+          <block type="variables_set" id="lesson02-179">
+            <field name="VAR" id="MQTT連線已處理">MQTT連線已處理</field>
+            <value name="VALUE">
+              <block type="logic_boolean" id="lesson02-180">
+                <field name="BOOL">FALSE</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <statement name="DO2">
+          <block type="variables_set" id="lesson02-181">
+            <field name="VAR" id="MQTT連線已處理">MQTT連線已處理</field>
+            <value name="VALUE">
+              <block type="logic_boolean" id="lesson02-182">
+                <field name="BOOL">FALSE</field>
+              </block>
+            </value>
+            <next>
+              <block type="v7rc_set_notice" id="lesson02-183">
+                <value name="NOTICETEXT">
+                  <block type="text_join" id="lesson02-184">
+                    <mutation items="2" />
+                    <value name="ADD0">
+                      <block type="text" id="lesson02-185">
+                        <field name="TEXT">MQTT：</field>
+                      </block>
+                    </value>
+                    <value name="ADD1">
+                      <block type="text_join" id="lesson02-186">
+                        <mutation items="2" />
+                        <value name="ADD0">
+                          <block type="variables_get" id="lesson02-187">
+                            <field name="VAR" id="mqtt_error_code" variabletype="String">mqtt_error_code</field>
+                          </block>
+                        </value>
+                        <value name="ADD1">
+                          <block type="text_join" id="lesson02-188">
+                            <mutation items="2" />
+                            <value name="ADD0">
+                              <block type="text" id="lesson02-189">
+                                <field name="TEXT">｜</field>
+                              </block>
+                            </value>
+                            <value name="ADD1">
+                              <block type="variables_get" id="lesson02-190">
+                                <field name="VAR" id="mqtt_error_message" variabletype="String">mqtt_error_message</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+    <comment pinned="false" h="90" w="360">MQTT 連線與訂閱。沿用既有防重邏輯，不用改。</comment>
+  </block>
+  <block type="mqtt_receive_message" id="lesson02-265" x="720" y="900" collapsed="true">
+    <statement name="DO">
+      <block type="controls_if" id="lesson02-264">
+        <value name="IF0">
+          <block type="logic_compare" id="lesson02-247">
+            <field name="OP">EQ</field>
+            <value name="A">
+              <block type="variables_get" id="lesson02-245">
+                <field name="VAR" id="mqtt_topic" variabletype="String">mqtt_topic</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="variables_get" id="lesson02-246">
+                <field name="VAR" id="訂閱頻道">訂閱頻道</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="controls_if" id="lesson02-263">
+            <mutation else="1" />
+            <value name="IF0">
+              <block type="logic_operation" id="lesson02-244">
+                <field name="OP">AND</field>
+                <value name="A">
+                  <block type="logic_compare" id="lesson02-234">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="text_indexOf" id="lesson02-232">
+                        <field name="END">FIRST</field>
+                        <value name="VALUE">
+                          <block type="variables_get" id="lesson02-230">
+                            <field name="VAR" id="mqtt_message" variabletype="String">mqtt_message</field>
+                          </block>
+                        </value>
+                        <value name="FIND">
+                          <block type="text" id="lesson02-231">
+                            <field name="TEXT">DATA:PROX,</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="lesson02-233">
+                        <field name="NUM">1</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="logic_operation" id="lesson02-243">
+                    <field name="OP">AND</field>
+                    <value name="A">
+                      <block type="logic_compare" id="lesson02-238">
+                        <field name="OP">GTE</field>
+                        <value name="A">
+                          <block type="text_length" id="lesson02-236">
+                            <value name="VALUE">
+                              <block type="variables_get" id="lesson02-235">
+                                <field name="VAR" id="mqtt_message" variabletype="String">mqtt_message</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="lesson02-237">
+                            <field name="NUM">11</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="logic_compare" id="lesson02-242">
+                        <field name="OP">LTE</field>
+                        <value name="A">
+                          <block type="text_length" id="lesson02-240">
+                            <value name="VALUE">
+                              <block type="variables_get" id="lesson02-239">
+                                <field name="VAR" id="mqtt_message" variabletype="String">mqtt_message</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="lesson02-241">
+                            <field name="NUM">14</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="variables_set" id="lesson02-249">
+                <field name="VAR" id="接近值">接近值</field>
+                <value name="VALUE">
+                  <block type="math_number" id="lesson02-248">
+                    <field name="NUM">0</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="lesson02-251">
+                    <field name="VAR" id="數值有效">數值有效</field>
+                    <value name="VALUE">
+                      <block type="logic_boolean" id="lesson02-250">
+                        <field name="BOOL">TRUE</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="controls_for" id="lesson02-229">
+                        <field name="VAR" id="位置">位置</field>
+                        <value name="FROM">
+                          <block type="math_number" id="lesson02-225">
+                            <field name="NUM">11</field>
+                          </block>
+                        </value>
+                        <value name="TO">
+                          <block type="text_length" id="lesson02-227">
+                            <value name="VALUE">
+                              <block type="variables_get" id="lesson02-226">
+                                <field name="VAR" id="mqtt_message" variabletype="String">mqtt_message</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="BY">
+                          <block type="math_number" id="lesson02-228">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                        <statement name="DO">
+                          <block type="variables_set" id="lesson02-212">
+                            <field name="VAR" id="數字">數字</field>
+                            <value name="VALUE">
+                              <block type="math_arithmetic" id="lesson02-211">
+                                <field name="OP">MINUS</field>
+                                <value name="A">
+                                  <block type="text_indexOf" id="lesson02-209">
+                                    <field name="END">FIRST</field>
+                                    <value name="VALUE">
+                                      <block type="text" id="lesson02-205">
+                                        <field name="TEXT">0123456789</field>
+                                      </block>
+                                    </value>
+                                    <value name="FIND">
+                                      <block type="text_charAt" id="lesson02-208">
+                                        <mutation at="true" />
+                                        <field name="WHERE">FROM_START</field>
+                                        <value name="VALUE">
+                                          <block type="variables_get" id="lesson02-206">
+                                            <field name="VAR" id="mqtt_message" variabletype="String">mqtt_message</field>
+                                          </block>
+                                        </value>
+                                        <value name="AT">
+                                          <block type="variables_get" id="lesson02-207">
+                                            <field name="VAR" id="位置">位置</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="B">
+                                  <block type="math_number" id="lesson02-210">
+                                    <field name="NUM">1</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="controls_if" id="lesson02-224">
+                                <mutation else="1" />
+                                <value name="IF0">
+                                  <block type="logic_compare" id="lesson02-215">
+                                    <field name="OP">GTE</field>
+                                    <value name="A">
+                                      <block type="variables_get" id="lesson02-213">
+                                        <field name="VAR" id="數字">數字</field>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <block type="math_number" id="lesson02-214">
+                                        <field name="NUM">0</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <statement name="DO0">
+                                  <block type="variables_set" id="lesson02-221">
+                                    <field name="VAR" id="接近值">接近值</field>
+                                    <value name="VALUE">
+                                      <block type="math_arithmetic" id="lesson02-220">
+                                        <field name="OP">ADD</field>
+                                        <value name="A">
+                                          <block type="math_arithmetic" id="lesson02-218">
+                                            <field name="OP">MULTIPLY</field>
+                                            <value name="A">
+                                              <block type="variables_get" id="lesson02-216">
+                                                <field name="VAR" id="接近值">接近值</field>
+                                              </block>
+                                            </value>
+                                            <value name="B">
+                                              <block type="math_number" id="lesson02-217">
+                                                <field name="NUM">10</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <value name="B">
+                                          <block type="variables_get" id="lesson02-219">
+                                            <field name="VAR" id="數字">數字</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </statement>
+                                <statement name="ELSE">
+                                  <block type="variables_set" id="lesson02-223">
+                                    <field name="VAR" id="數值有效">數值有效</field>
+                                    <value name="VALUE">
+                                      <block type="logic_boolean" id="lesson02-222">
+                                        <field name="BOOL">FALSE</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </statement>
+                              </block>
+                            </next>
+                          </block>
+                        </statement>
+                        <next>
+                          <block type="controls_if" id="lesson02-254">
+                            <value name="IF0">
+                              <block type="variables_get" id="lesson02-252">
+                                <field name="VAR" id="數值有效">數值有效</field>
+                              </block>
+                            </value>
+                            <statement name="DO0">
+                              <block type="procedures_callnoreturn" id="lesson02-253">
+                                <mutation name="依接近值換圖片" />
+                              </block>
+                            </statement>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="controls_if" id="lesson02-262">
+                <value name="IF0">
+                  <block type="logic_compare" id="lesson02-259">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="text_indexOf" id="lesson02-257">
+                        <field name="END">FIRST</field>
+                        <value name="VALUE">
+                          <block type="variables_get" id="lesson02-255">
+                            <field name="VAR" id="mqtt_message" variabletype="String">mqtt_message</field>
+                          </block>
+                        </value>
+                        <value name="FIND">
+                          <block type="text" id="lesson02-256">
+                            <field name="TEXT">ERROR:</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="lesson02-258">
+                        <field name="NUM">1</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="v7rc_set_notice" id="lesson02-261">
+                    <value name="NOTICETEXT">
+                      <block type="variables_get" id="lesson02-260">
+                        <field name="VAR" id="mqtt_message" variabletype="String">mqtt_message</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+              </block>
+            </statement>
+          </block>
+        </statement>
+      </block>
+    </statement>
+    <comment pinned="false" h="80" w="320">只收指定 Topic 的 DATA:PROX 整數。將文字拆成數值後呼叫換圖片；其他感測資料不處理。這區不用改。</comment>
+  </block>
+</xml>

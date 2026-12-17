@@ -1,0 +1,479 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+  <variables>
+    <variable id="前進值" type="">前進值</variable>
+    <variable id="前進時間ms" type="">前進時間ms</variable>
+    <variable id="停頓時間ms" type="">停頓時間ms</variable>
+    <variable id="重複次數" type="">重複次數</variable>
+    <variable id="執行中" type="">執行中</variable>
+    <variable id="停止要求" type="">停止要求</variable>
+    <variable id="button_type" type="Number">button_type</variable>
+    <variable id="button_id" type="Number">button_id</variable>
+    <variable id="button_value" type="Number">button_value</variable>
+  </variables>
+  <block type="v7rc_setup" id="lesson02-23" x="32" y="32">
+    <statement name="statement">
+      <block type="v7rc_controlMode" id="lesson02-2">
+        <value name="VALUE">
+          <block type="math_number" id="lesson02-1">
+            <field name="NUM">0</field>
+          </block>
+        </value>
+        <next>
+          <block type="v7rc_control_channels_thread" id="lesson02-3">
+            <field name="BOOL">FALSE</field>
+            <next>
+              <block type="variables_set" id="lesson02-5">
+                <field name="VAR" id="前進值">前進值</field>
+                <value name="VALUE">
+                  <block type="math_number" id="lesson02-4">
+                    <field name="NUM">1600</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="lesson02-7">
+                    <field name="VAR" id="前進時間ms">前進時間ms</field>
+                    <value name="VALUE">
+                      <block type="math_number" id="lesson02-6">
+                        <field name="NUM">500</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="variables_set" id="lesson02-9">
+                        <field name="VAR" id="停頓時間ms">停頓時間ms</field>
+                        <value name="VALUE">
+                          <block type="math_number" id="lesson02-8">
+                            <field name="NUM">500</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="lesson02-11">
+                            <field name="VAR" id="重複次數">重複次數</field>
+                            <value name="VALUE">
+                              <block type="math_number" id="lesson02-10">
+                                <field name="NUM">3</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="variables_set" id="lesson02-13">
+                                <field name="VAR" id="執行中">執行中</field>
+                                <value name="VALUE">
+                                  <block type="logic_boolean" id="lesson02-12">
+                                    <field name="BOOL">FALSE</field>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="variables_set" id="lesson02-15">
+                                    <field name="VAR" id="停止要求">停止要求</field>
+                                    <value name="VALUE">
+                                      <block type="logic_boolean" id="lesson02-14">
+                                        <field name="BOOL">FALSE</field>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="v7rc_send_v7rc_command" id="lesson02-20">
+                                        <field name="TYPE">SRT</field>
+                                        <value name="CHANNEL1">
+                                          <block type="math_number" id="lesson02-16">
+                                            <field name="NUM">1500</field>
+                                          </block>
+                                        </value>
+                                        <value name="CHANNEL2">
+                                          <block type="math_number" id="lesson02-17">
+                                            <field name="NUM">1500</field>
+                                          </block>
+                                        </value>
+                                        <value name="CHANNEL3">
+                                          <block type="math_number" id="lesson02-18">
+                                            <field name="NUM">1500</field>
+                                          </block>
+                                        </value>
+                                        <value name="CHANNEL4">
+                                          <block type="math_number" id="lesson02-19">
+                                            <field name="NUM">1500</field>
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="v7rc_set_notice" id="lesson02-22">
+                                            <value name="NOTICETEXT">
+                                              <block type="text" id="lesson02-21">
+                                                <field name="TEXT">L1 開始，L4 停止</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <comment pinned="false" h="80" w="320">改這四個數字：前進值、前進時間ms、停頓時間ms、重複次數。時間用 50 的倍數。</comment>
+  </block>
+  <block type="v7rc_override_set_button_value" id="lesson02-97" x="680" y="32">
+    <statement name="DO">
+      <block type="controls_if" id="lesson02-96">
+        <value name="IF0">
+          <block type="logic_operation" id="lesson02-78">
+            <field name="OP">AND</field>
+            <value name="A">
+              <block type="logic_compare" id="lesson02-74">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="variables_get" id="lesson02-72">
+                    <field name="VAR" id="button_type" variabletype="Number">button_type</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="lesson02-73">
+                    <field name="NUM">0</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="B">
+              <block type="logic_compare" id="lesson02-77">
+                <field name="OP">GT</field>
+                <value name="A">
+                  <block type="variables_get" id="lesson02-75">
+                    <field name="VAR" id="button_value" variabletype="Number">button_value</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="lesson02-76">
+                    <field name="NUM">0</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="controls_if" id="lesson02-95">
+            <mutation else="1" />
+            <value name="IF0">
+              <block type="logic_compare" id="lesson02-81">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="variables_get" id="lesson02-79">
+                    <field name="VAR" id="button_id" variabletype="Number">button_id</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="lesson02-80">
+                    <field name="NUM">3</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="variables_set" id="lesson02-83">
+                <field name="VAR" id="停止要求">停止要求</field>
+                <value name="VALUE">
+                  <block type="logic_boolean" id="lesson02-82">
+                    <field name="BOOL">TRUE</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="v7rc_send_v7rc_command" id="lesson02-88">
+                    <field name="TYPE">SRT</field>
+                    <value name="CHANNEL1">
+                      <block type="math_number" id="lesson02-84">
+                        <field name="NUM">1500</field>
+                      </block>
+                    </value>
+                    <value name="CHANNEL2">
+                      <block type="math_number" id="lesson02-85">
+                        <field name="NUM">1500</field>
+                      </block>
+                    </value>
+                    <value name="CHANNEL3">
+                      <block type="math_number" id="lesson02-86">
+                        <field name="NUM">1500</field>
+                      </block>
+                    </value>
+                    <value name="CHANNEL4">
+                      <block type="math_number" id="lesson02-87">
+                        <field name="NUM">1500</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="v7rc_set_notice" id="lesson02-90">
+                        <value name="NOTICETEXT">
+                          <block type="text" id="lesson02-89">
+                            <field name="TEXT">停止</field>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="controls_if" id="lesson02-94">
+                <value name="IF0">
+                  <block type="logic_compare" id="lesson02-93">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="lesson02-91">
+                        <field name="VAR" id="button_id" variabletype="Number">button_id</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="lesson02-92">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="controls_if" id="lesson02-71">
+                    <value name="IF0">
+                      <block type="logic_compare" id="lesson02-55">
+                        <field name="OP">EQ</field>
+                        <value name="A">
+                          <block type="variables_get" id="lesson02-53">
+                            <field name="VAR" id="執行中">執行中</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="logic_boolean" id="lesson02-54">
+                            <field name="BOOL">FALSE</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="variables_set" id="lesson02-57">
+                        <field name="VAR" id="執行中">執行中</field>
+                        <value name="VALUE">
+                          <block type="logic_boolean" id="lesson02-56">
+                            <field name="BOOL">TRUE</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="lesson02-59">
+                            <field name="VAR" id="停止要求">停止要求</field>
+                            <value name="VALUE">
+                              <block type="logic_boolean" id="lesson02-58">
+                                <field name="BOOL">FALSE</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="v7rc_set_notice" id="lesson02-61">
+                                <value name="NOTICETEXT">
+                                  <block type="text" id="lesson02-60">
+                                    <field name="TEXT">執行中；L4 停止</field>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="controls_repeat_ext" id="lesson02-52">
+                                    <value name="TIMES">
+                                      <block type="variables_get" id="lesson02-38">
+                                        <field name="VAR" id="重複次數">重複次數</field>
+                                      </block>
+                                    </value>
+                                    <statement name="DO">
+                                      <block type="controls_if" id="lesson02-41">
+                                        <value name="IF0">
+                                          <block type="variables_get" id="lesson02-39">
+                                            <field name="VAR" id="停止要求">停止要求</field>
+                                          </block>
+                                        </value>
+                                        <statement name="DO0">
+                                          <block type="controls_flow_statements" id="lesson02-40">
+                                            <field name="FLOW">BREAK</field>
+                                          </block>
+                                        </statement>
+                                        <next>
+                                          <block type="controls_repeat_ext" id="lesson02-37">
+                                            <value name="TIMES">
+                                              <block type="math_arithmetic" id="lesson02-26">
+                                                <field name="OP">DIVIDE</field>
+                                                <value name="A">
+                                                  <block type="variables_get" id="lesson02-24">
+                                                    <field name="VAR" id="前進時間ms">前進時間ms</field>
+                                                  </block>
+                                                </value>
+                                                <value name="B">
+                                                  <block type="math_number" id="lesson02-25">
+                                                    <field name="NUM">50</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                            <statement name="DO">
+                                              <block type="controls_if" id="lesson02-29">
+                                                <value name="IF0">
+                                                  <block type="variables_get" id="lesson02-27">
+                                                    <field name="VAR" id="停止要求">停止要求</field>
+                                                  </block>
+                                                </value>
+                                                <statement name="DO0">
+                                                  <block type="controls_flow_statements" id="lesson02-28">
+                                                    <field name="FLOW">BREAK</field>
+                                                  </block>
+                                                </statement>
+                                                <next>
+                                                  <block type="v7rc_send_v7rc_command" id="lesson02-34">
+                                                    <field name="TYPE">SRT</field>
+                                                    <value name="CHANNEL2">
+                                                      <block type="variables_get" id="lesson02-30">
+                                                        <field name="VAR" id="前進值">前進值</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="CHANNEL1">
+                                                      <block type="math_number" id="lesson02-31">
+                                                        <field name="NUM">1500</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="CHANNEL3">
+                                                      <block type="math_number" id="lesson02-32">
+                                                        <field name="NUM">1500</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="CHANNEL4">
+                                                      <block type="math_number" id="lesson02-33">
+                                                        <field name="NUM">1500</field>
+                                                      </block>
+                                                    </value>
+                                                    <next>
+                                                      <block type="v7rc_delay" id="lesson02-36">
+                                                        <value name="DELAYTIME">
+                                                          <block type="math_number" id="lesson02-35">
+                                                            <field name="NUM">50</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </next>
+                                                  </block>
+                                                </next>
+                                              </block>
+                                            </statement>
+                                            <next>
+                                              <block type="v7rc_send_v7rc_command" id="lesson02-46">
+                                                <field name="TYPE">SRT</field>
+                                                <value name="CHANNEL1">
+                                                  <block type="math_number" id="lesson02-42">
+                                                    <field name="NUM">1500</field>
+                                                  </block>
+                                                </value>
+                                                <value name="CHANNEL2">
+                                                  <block type="math_number" id="lesson02-43">
+                                                    <field name="NUM">1500</field>
+                                                  </block>
+                                                </value>
+                                                <value name="CHANNEL3">
+                                                  <block type="math_number" id="lesson02-44">
+                                                    <field name="NUM">1500</field>
+                                                  </block>
+                                                </value>
+                                                <value name="CHANNEL4">
+                                                  <block type="math_number" id="lesson02-45">
+                                                    <field name="NUM">1500</field>
+                                                  </block>
+                                                </value>
+                                                <next>
+                                                  <block type="controls_if" id="lesson02-49">
+                                                    <value name="IF0">
+                                                      <block type="variables_get" id="lesson02-47">
+                                                        <field name="VAR" id="停止要求">停止要求</field>
+                                                      </block>
+                                                    </value>
+                                                    <statement name="DO0">
+                                                      <block type="controls_flow_statements" id="lesson02-48">
+                                                        <field name="FLOW">BREAK</field>
+                                                      </block>
+                                                    </statement>
+                                                    <next>
+                                                      <block type="v7rc_delay" id="lesson02-51">
+                                                        <value name="DELAYTIME">
+                                                          <block type="variables_get" id="lesson02-50">
+                                                            <field name="VAR" id="停頓時間ms">停頓時間ms</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </next>
+                                                  </block>
+                                                </next>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </statement>
+                                    <next>
+                                      <block type="v7rc_send_v7rc_command" id="lesson02-66">
+                                        <field name="TYPE">SRT</field>
+                                        <value name="CHANNEL1">
+                                          <block type="math_number" id="lesson02-62">
+                                            <field name="NUM">1500</field>
+                                          </block>
+                                        </value>
+                                        <value name="CHANNEL2">
+                                          <block type="math_number" id="lesson02-63">
+                                            <field name="NUM">1500</field>
+                                          </block>
+                                        </value>
+                                        <value name="CHANNEL3">
+                                          <block type="math_number" id="lesson02-64">
+                                            <field name="NUM">1500</field>
+                                          </block>
+                                        </value>
+                                        <value name="CHANNEL4">
+                                          <block type="math_number" id="lesson02-65">
+                                            <field name="NUM">1500</field>
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="variables_set" id="lesson02-68">
+                                            <field name="VAR" id="執行中">執行中</field>
+                                            <value name="VALUE">
+                                              <block type="logic_boolean" id="lesson02-67">
+                                                <field name="BOOL">FALSE</field>
+                                              </block>
+                                            </value>
+                                            <next>
+                                              <block type="v7rc_set_notice" id="lesson02-70">
+                                                <value name="NOTICETEXT">
+                                                  <block type="text" id="lesson02-69">
+                                                    <field name="TEXT">已停止；L1 再跑一次</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                  </block>
+                </statement>
+              </block>
+            </statement>
+          </block>
+        </statement>
+      </block>
+    </statement>
+    <comment pinned="false" h="80" w="320">右側 L1 開始，L4 停止。移動期間每 50ms 重送 SRT，避免被 Arduino 的 1 秒逾時停車打斷。</comment>
+  </block>
+</xml>
